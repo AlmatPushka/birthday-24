@@ -1446,6 +1446,146 @@
                 display: none;
             }
         }
+        /* ==========================================
+        МИЛЫЕ ГИФКИ ПО БОКАМ СТРАНИЦЫ
+        ========================================== */
+
+        .page.visible {
+            transform: none;
+        }
+
+        .side-stickers {
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .sticker {
+            position: fixed;
+            z-index: 3;
+            width: clamp(105px, 11vw, 185px);
+        }
+
+        .sticker img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1;
+            object-fit: contain;
+
+            filter: drop-shadow(
+                0 8px 12px rgba(213, 139, 166, 0.17)
+            );
+        }
+
+        /* Слева сверху */
+
+        .sticker-left-top {
+            left: 4%;
+            top: 12%;
+            transform: rotate(-9deg);
+        }
+
+        /* Слева снизу */
+
+        .sticker-left-bottom {
+            left: 5%;
+            bottom: 12%;
+            transform: rotate(7deg);
+        }
+
+        /* Справа сверху */
+
+        .sticker-right-top {
+            right: 4%;
+            top: 12%;
+            transform: rotate(9deg);
+        }
+
+        /* Справа снизу */
+
+        .sticker-right-bottom {
+            right: 5%;
+            bottom: 12%;
+            transform: rotate(-7deg);
+        }
+
+        /* Небольшие ноутбуки */
+
+        @media (min-width: 1001px) and (max-width: 1200px) {
+
+            .sticker {
+                width: clamp(85px, 9vw, 110px);
+            }
+
+            .sticker-left-top,
+            .sticker-left-bottom {
+                left: 1.5%;
+            }
+
+            .sticker-right-top,
+            .sticker-right-bottom {
+                right: 1.5%;
+            }
+        }
+
+        /* Телефоны и планшеты */
+
+        @media (max-width: 1000px) {
+
+            .side-stickers {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                align-items: center;
+                justify-items: center;
+                gap: 5px;
+                width: 100%;
+                margin: 8px auto 22px;
+                padding: 0 5px;
+            }
+
+            .sticker {
+                position: relative;
+                width: 100%;
+                max-width: 110px;
+                top: auto;
+                bottom: auto;
+                left: auto;
+                right: auto;
+            }
+
+            .sticker-left-top {
+                transform: rotate(-8deg);
+            }
+
+            .sticker-left-bottom {
+                transform: rotate(6deg);
+            }
+
+            .sticker-right-top {
+                transform: rotate(-5deg);
+            }
+
+            .sticker-right-bottom {
+                transform: rotate(8deg);
+            }
+
+        }
+
+        /* Маленькие смартфоны */
+
+        @media (max-width: 480px) {
+
+            .side-stickers {
+                gap: 4px;
+                margin-top: 5px;
+                margin-bottom: 18px;
+            }
+
+            .sticker {
+                max-width: 85px;
+            }
+
+        }
     </style>
 </head>
 
@@ -1524,6 +1664,32 @@
         <div class="top-line">
             <span class="mini-logo">для Анель ♡</span>
             <span class="mini-date">❄ 24 декабря</span>
+        </div>
+        <!-- Dobavka Moya -->
+        <!-- МИЛЫЕ ГИФКИ ПО БОКАМ -->
+
+        <div class="side-stickers" aria-hidden="true">
+
+            <!-- Слева сверху -->
+            <div class="sticker sticker-left-top">
+                <img src="gifs/cat1.gif" alt="">
+            </div>
+
+            <!-- Слева снизу -->
+            <div class="sticker sticker-left-bottom">
+                <img src="gifs/cat2.gif" alt="">
+            </div>
+
+            <!-- Справа сверху -->
+            <div class="sticker sticker-right-top">
+                <img src="gifs/cat3.gif" alt="">
+            </div>
+
+            <!-- Справа снизу -->
+            <div class="sticker sticker-right-bottom">
+                <img src="gifs/cat4.gif" alt="">
+            </div>
+
         </div>
 
         <!-- ПОЗДРАВЛЕНИЕ -->
